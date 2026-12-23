@@ -1,0 +1,46 @@
+playbook_id: "msa_ro_eu"
+title: "B2B Services & SaaS MSA Playbook (EU & Romania)"
+applies_to: ["MSA", "SaaS Agreement", "Services Agreement", "Contract de Prestări Servicii"]
+
+clauses:
+  - topic: "Limitation of Liability (Răspundere Civilă)"
+    preferred_position: "Mutual liability cap equal to 12 months of fees paid/payable; exclusion of indirect/consequential damages; statutory carve-outs under Romanian law (intent / intenție and gross negligence / culpă gravă cannot be excluded under Art. 1355 Cod Civil)."
+    fallback_position: "Super-cap (2x annual fees) for confidentiality and IP indemnity; standard 12-month cap for general claims."
+    red_flags:
+      - "Uncapped liability for Supplier / Customer"
+      - "Attempt to exclude liability for intent (intenție) or gross negligence (culpă gravă), which is void under Art. 1355(1) Cod Civil"
+      - "Attempt to exclude liability for bodily injury or death (void under Art. 1355(3) Cod Civil)"
+    risk_if_missing: "HIGH"
+
+  - topic: "Termination & Express Termination Clause (Pact Comisoriu)"
+    preferred_position: "Termination for material breach with 30-day written cure period; if using pact comisoriu (Art. 1553 Cod Civil), enumerate exact triggering obligations explicitly."
+    fallback_position: "15-day cure period for payment default; 30 days for non-monetary breach."
+    red_flags:
+      - "Generic 'any breach triggers immediate termination' without listing obligations (ineffective as pact comisoriu under Art. 1553 Cod Civil)"
+      - "Auto-renewal with >90 days prior notice lock-in without reminder"
+      - "Unilateral termination for convenience by counterparty without compensation for committed work"
+    risk_if_missing: "HIGH"
+
+  - topic: "Force Majeure (Forță Majoră) & Hardship (Impreviziune)"
+    preferred_position: "Follows Art. 1351 Cod Civil (external, unpredictable, absolutely invincible, inevitable event); 5-15 day notification; termination right if event persists >60 days."
+    fallback_position: "Chamber of Commerce certificate optional or evidentiary standard defined clearly."
+    red_flags:
+      - "Payment obligations excused by force majeure indefinitely"
+      - "Blanket waiver of impreviziune (Art. 1271 Cod Civil) without commercial risk-allocation awareness"
+    risk_if_missing: "MEDIUM"
+
+  - topic: "Intellectual Property & Deliverables"
+    preferred_position: "Foreground deliverables assigned/licensed upon full payment; background IP remains with respective owner; explicit moral rights (drepturi morale) awareness under Legea 8/1996 (moral rights are inalienable in Romania)."
+    fallback_position: "Broad perpetual, worldwide, transferable economic rights license instead of assignment where full transfer is restricted."
+    red_flags:
+      - "Assignment of Supplier's pre-existing background IP / core platform"
+      - "Purported transfer/waiver of author moral rights (void under Romanian Copyright Law 8/1996)"
+    risk_if_missing: "HIGH"
+
+  - topic: "Data Protection (GDPR / DPA)"
+    preferred_position: "Mandatory Art. 28 GDPR Data Processing Agreement attached as Schedule whenever personal data is processed on behalf of Customer."
+    fallback_position: "Incorporate standard EU SCCs / DPA by reference prior to go-live."
+    red_flags:
+      - "Processing personal data with no DPA or sub-processor controls"
+      - "Non-EEA transfers without Chapter V GDPR safeguard (adequacy or SCCs + TIA)"
+    risk_if_missing: "HIGH"

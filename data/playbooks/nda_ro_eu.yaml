@@ -1,0 +1,46 @@
+playbook_id: "nda_ro_eu"
+title: "NDA Playbook (EU & Romania Civil Law)"
+applies_to: ["Mutual NDA", "One-Way NDA", "Acord de Confidențialitate"]
+governing_law_preference:
+  preferred: "Romanian law (Legea nr. 287/2009 - Codul Civil), competent courts of Bucharest / seat of disclosing party"
+  acceptable_fallback: "Law of an EU Member State with EU court jurisdiction"
+  red_flag: "Non-EU governing law without business justification, or foreign arbitration with excessive seat costs for low-value NDA"
+
+clauses:
+  - topic: "Definition of Confidential Information & Exclusions"
+    preferred_position: "Broad definition covering oral/written/electronic info marked or reasonably understood as confidential; standard 4 exclusions (public domain, prior knowledge, independent development, third-party rightful receipt)."
+    fallback_position: "Require marking within 15-30 days for oral disclosures."
+    red_flags:
+      - "Missing independent development or prior knowledge exclusions"
+      - "Residual knowledge clause allowing unrestricted use of unaided memory"
+    risk_if_missing: "HIGH"
+
+  - topic: "Term & Survival of Confidentiality"
+    preferred_position: "2 to 3 years from disclosure or termination; trade secrets protected for as long as they remain trade secrets under EU Directive 2016/943 / OUG 25/2019."
+    fallback_position: "Up to 5 years for general confidential information."
+    red_flags:
+      - "Perpetual confidentiality for non-trade-secret commercial information"
+      - "Term shorter than 1 year"
+    risk_if_missing: "MEDIUM"
+
+  - topic: "Compelled / Legal Disclosure"
+    preferred_position: "Permits disclosure required by law, court order, or regulatory authority (e.g. ANSPDCP, ASF, tax authorities), with prompt prior written notice where legally permitted."
+    fallback_position: "Notice as soon as legally practicable if prior notice is prohibited."
+    red_flags:
+      - "Absolute prohibition on statutory/regulatory disclosures"
+    risk_if_missing: "MEDIUM"
+
+  - topic: "Penalty Clause (Clauză Penală) & Remedies"
+    preferred_position: "Actual proven direct damages under Codul Civil Art. 1530+, or balanced mutual clauză penală (Art. 1538) capped reasonably; right to seek injunctive relief (ordonanță președințială)."
+    fallback_position: "Pre-agreed liquidated amount proportional to contract context, mutual on both parties."
+    red_flags:
+      - "Asymmetric / one-sided clauză penală with excessive fixed penalties (note Art. 1541 allows judicial reduction if manifestly excessive, but creates litigation exposure)"
+      - "Waiver of right to interim relief"
+    risk_if_missing: "HIGH"
+
+  - topic: "Personal Data & GDPR Carve-out"
+    preferred_position: "Limit exchange of personal data to business contact details; if broader personal data is shared, require separate Art. 28 GDPR DPA or Joint Controller terms."
+    fallback_position: "Cross-reference existing MSA/DPA."
+    red_flags:
+      - "Unrestricted transfer of personal data outside EEA without SCCs"
+    risk_if_missing: "MEDIUM"

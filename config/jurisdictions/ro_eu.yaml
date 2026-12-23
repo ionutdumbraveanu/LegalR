@@ -1,0 +1,136 @@
+jurisdiction_id: "ro_eu"
+name: "European Union & Romania"
+legal_tradition: "civil_law"
+supported_languages:
+  - "ro"
+  - "en"
+
+core_statutes:
+  romania:
+    - statute_id: "ro_codul_civil_287_2009"
+      name: "Codul Civil (Legea nr. 287/2009)"
+      scope: "Obligations, contracts, civil liability, prescription, force majeure"
+      url: "https://legislatie.just.ro/Public/DetaliiDocument/109884"
+      latest_modification_date: null
+      modification_date_status: "unverified"
+    - statute_id: "ro_cpc_134_2010"
+      name: "Codul de Procedură Civilă (Legea nr. 134/2010)"
+      scope: "Jurisdiction, procedural deadlines (Art. 181), litigation procedure"
+      url: "https://legislatie.just.ro/Public/DetaliiDocument/120263"
+      latest_modification_date: null
+      modification_date_status: "unverified"
+    - statute_id: "ro_codul_muncii_53_2003"
+      name: "Codul Muncii (Legea nr. 53/2003)"
+      scope: "Employment contracts, notice periods, non-compete, termination"
+      url: "https://legislatie.just.ro/Public/DetaliiDocument/41625"
+      latest_modification_date: null
+      modification_date_status: "unverified"
+    - statute_id: "ro_legea_31_1990"
+      name: "Legea societăților (Legea nr. 31/1990)"
+      scope: "Corporate governance, SRL/SA, AGA resolutions, directors' liability"
+      url: "https://legislatie.just.ro/Public/DetaliiDocument/567"
+      latest_modification_date: null
+      modification_date_status: "unverified"
+    - statute_id: "ro_legea_190_2018"
+      name: "Legea nr. 190/2018"
+      scope: "Romanian national measures for GDPR implementation & ANSPDCP"
+      url: "https://legislatie.just.ro/Public/DetaliiDocument/203151"
+      latest_modification_date: null
+      modification_date_status: "unverified"
+    - statute_id: "ro_legea_8_1996"
+      name: "Legea nr. 8/1996 privind dreptul de autor și drepturile conexe"
+      scope: "Copyright, software IP, inalienable moral rights (drepturi morale), licensing"
+      url: "https://legislatie.just.ro/"
+      latest_modification_date: null
+      modification_date_status: "unverified"
+    - statute_id: "ro_oug_25_2019"
+      name: "OUG nr. 25/2019 privind protecția know-how-ului și a secretelor comerciale"
+      scope: "Romanian trade secrets protection, transposing Directive (EU) 2016/943"
+      url: "https://legislatie.just.ro/"
+      latest_modification_date: null
+      modification_date_status: "unverified"
+    - statute_id: "ro_legea_81_2018"
+      name: "Legea nr. 81/2018 privind reglementarea activității de telemuncă"
+      scope: "Telework agreements, workplace location, equipment/cost allocation, OSH"
+      url: "https://legislatie.just.ro/"
+      latest_modification_date: null
+      modification_date_status: "unverified"
+    - statute_id: "ro_legea_51_1995"
+      name: "Legea nr. 51/1995 pentru organizarea și exercitarea profesiei de avocat"
+      scope: "Romanian Bar rules, attorney-client privilege / professional secrecy, engagement letters"
+      url: "https://legislatie.just.ro/"
+      latest_modification_date: null
+      modification_date_status: "unverified"
+  eu:
+    - statute_id: "eu_gdpr_2016_679"
+      name: "GDPR — Regulation (EU) 2016/679"
+      scope: "Personal data processing, DPA (Art. 28), 72h breach notice (Art. 33), transfers"
+      url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      latest_modification_date: null
+      modification_date_status: "unverified"
+    - statute_id: "eu_ai_act_2024_1689"
+      name: "EU AI Act — Regulation (EU) 2024/1689"
+      scope: "Risk classification, prohibited AI, high-risk obligations, transparency"
+      url: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+      latest_modification_date: null
+      modification_date_status: "unverified"
+    - statute_id: "eu_nis2_2022_2555"
+      name: "NIS2 — Directive (EU) 2022/2555"
+      scope: "Cybersecurity risk management and incident reporting"
+      url: "https://eur-lex.europa.eu/eli/dir/2022/2555/oj"
+      latest_modification_date: null
+      modification_date_status: "unverified"
+    - statute_id: "eu_dora_2022_2554"
+      name: "DORA — Regulation (EU) 2022/2554"
+      scope: "Digital operational resilience for financial entities & ICT third-party risk"
+      url: "https://eur-lex.europa.eu/eli/reg/2022/2554/oj"
+      latest_modification_date: null
+      modification_date_status: "unverified"
+    - statute_id: "eu_dir_2016_943"
+      name: "Trade Secrets Directive — Directive (EU) 2016/943"
+      scope: "Protection of undisclosed know-how and business information (trade secrets) across the EU"
+      url: "https://eur-lex.europa.eu/eli/dir/2016/943/oj"
+      latest_modification_date: null
+      modification_date_status: "unverified"
+    - statute_id: "eu_dec_impl_2021_914"
+      name: "EU SCCs 2021/914 — Commission Implementing Decision (EU) 2021/914"
+      scope: "Standard Contractual Clauses for transfers of personal data to third countries under GDPR"
+      url: "https://eur-lex.europa.eu/eli/dec_impl/2021/914/oj"
+      latest_modification_date: null
+      modification_date_status: "unverified"
+
+authoritative_domains:
+  romania:
+    - "legislatie.just.ro"
+    - "dataprotection.ro"
+    - "portal.just.ro"
+    - "scj.ro"
+    - "ccr.ro"
+  eu:
+    - "eur-lex.europa.eu"
+    - "curia.europa.eu"
+    - "edpb.europa.eu"
+
+terminology_notes:
+  - term_ro: "clauză penală"
+    term_en: "liquidated damages / penalty clause (Codul Civil Art. 1538-1541)"
+    note: "Under Romanian civil law, penalty clauses are valid and enforceable (subject to judicial reduction if manifestly excessive under Art. 1541), unlike common-law unenforceability of penalties."
+  - term_ro: "forță majoră"
+    term_en: "force majeure (Codul Civil Art. 1351)"
+    note: "Strictly external, unpredictable, absolutely invincible, and inevitable event; distinct from 'caz fortuit'."
+  - term_ro: "pact comisoriu"
+    term_en: "express termination / forfeiture clause (Codul Civil Art. 1553)"
+    note: "Must specify the exact obligations whose breach triggers unilateral termination without court intervention."
+  - term_ro: "impreviziune"
+    term_en: "hardship / change of circumstances (Codul Civil Art. 1271)"
+    note: "Allows judicial adaptation or termination if performance becomes excessively onerous due to exceptional change."
+
+disclaimers:
+  en: >
+    [LAWYER SUPERVISION REQUIRED] This output is AI-generated legal workflow assistance
+    for internal review under EU & Romanian law. It does not constitute formal legal advice
+    and must be verified by a qualified lawyer (avocat / consilier juridic) before reliance or external use.
+  ro: >
+    [NECESITĂ VALIDARE JURIDICĂ] Acest material este generat ca asistență automată pentru fluxuri
+    juridice (UE & România). Nu constituie consultanță juridică oficială și trebuie verificat
+    de un profesionist autorizat (avocat / consilier juridic) înainte de utilizare sau transmitere externă.
