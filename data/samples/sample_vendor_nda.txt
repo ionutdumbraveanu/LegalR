@@ -1,0 +1,18 @@
+MUTUAL NON-DISCLOSURE AGREEMENT
+
+This Agreement is made between AlphaTech Solutions S.R.L., a Romanian company with registered seat in Bucharest, CUI RO12345674 ("Discloser"), and CloudVendor Inc., a Delaware corporation ("Vendor").
+
+Section 1. Confidential Information
+"Confidential Information" means all non-public information disclosed by either party. Exclusions apply only to information that becomes publicly available without breach. (Note: no independent development or prior knowledge exclusion included.)
+
+Section 2. Term
+Confidentiality obligations shall survive in perpetuity for all Confidential Information, whether or not constituting a trade secret.
+
+Section 3. Penalty Clause
+In the event of any breach by Discloser, Discloser shall pay Vendor fixed liquidated damages (clauza penala) of EUR 250,000 per incident. Vendor's total liability under this Agreement is capped at EUR 1,000, including for willful misconduct or gross negligence.
+
+Section 4. Data Protection
+Vendor may freely transfer and process any contact and user personal data received under this Agreement on servers located outside the EEA without executing a Data Processing Agreement.
+
+Section 5. Governing Law
+This Agreement shall be governed by the laws of the State of Delaware, and all disputes shall be resolved exclusively by arbitration in New York.

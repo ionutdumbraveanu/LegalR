@@ -1,0 +1,23 @@
+playbook_id: "dpa_gdpr"
+title: "Data Processing Agreement Playbook (GDPR Art. 28 & Legea 190/2018)"
+applies_to: ["DPA", "Acord de Prelucrare a Datelor"]
+
+clauses:
+  - topic: "Mandatory Art. 28(3) GDPR Terms"
+    preferred_position: "Documented instructions, confidentiality of personnel, Art. 32 security measures, sub-processor authorization & flow-down, assistance with DSRs & DPIAs, deletion/return on termination, audit rights."
+    red_flags:
+      - "Missing obligation to notify controller if an instruction infringes GDPR"
+      - "Processor allowed to use controller personal data for its own model training/analytics without explicit legal basis"
+    risk_if_missing: "HIGH"
+
+  - topic: "Personal Data Breach Notification (Art. 33 GDPR)"
+    preferred_position: "Processor notifies Controller without undue delay and within 24-36 hours of becoming aware, enabling Controller to meet the strict 72-hour ANSPDCP notification deadline."
+    red_flags:
+      - "Processor breach notice window >= 72 hours (leaves Controller zero time to notify ANSPDCP)"
+    risk_if_missing: "HIGH"
+
+  - topic: "Sub-processors & International Transfers"
+    preferred_position: "General written authorization with 15-30 days advance notice and right to object; EU/EEA hosting preferred; Chapter V safeguards (EU SCCs 2021/914) for third-country transfers."
+    red_flags:
+      - "Unilateral sub-processor additions without notice or objection right"
+    risk_if_missing: "HIGH"

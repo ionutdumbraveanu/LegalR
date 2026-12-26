@@ -1,0 +1,52 @@
+# Python / virtualenvs
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+*.egg
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# GCP / service-account credentials & keys
+credentials.json
+application_default_credentials.json
+service-account*.json
+*-credentials.json
+*.pem
+*.key
+*.p12
+
+# Local runtime artifacts, ADK sessions & logs
+.adk/
+logs/
+data/exports/
+*.jsonl
+
+# Local databases & SQLite sidecars
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

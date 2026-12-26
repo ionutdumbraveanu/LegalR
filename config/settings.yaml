@@ -1,0 +1,37 @@
+# LegalR Global Runtime Configuration
+model:
+  default: "gemini-3.5-flash-lite"
+  research: "gemini-3.5-flash-lite"
+  complex_drafting: "gemini-3.5-flash-lite"
+
+jurisdiction:
+  default_profile: "ro_eu"
+
+guardrails:
+  # interactive: uses ADK request_confirmation() before mutating/export tools
+  # auto_approve_local: skips interactive pause (for CI/unit tests) while still logging
+  hitl_mode: "interactive"
+  pii_masking_enabled: true
+  citation_verification_enabled: true
+  require_modification_dates: true
+  unverified_date_label: "UNVERIFIED"
+
+legal_lookup:
+  enabled: true
+  allow_live_fetch: true
+  google_search_enabled: true
+  timeout_seconds: 10.0
+  max_results_per_source: 5
+  prefer_official_portals: true
+
+judge:
+  enabled: true
+  max_iterations: 3
+  model: "gemini-3.5-flash-lite"
+  flag_unresolved_after_max: true
+
+storage:
+  backend: "local"
+  registry_db_path: "data/registry/matters.db"
+  exports_dir: "data/exports"
+  audit_log_path: "logs/audit.jsonl"

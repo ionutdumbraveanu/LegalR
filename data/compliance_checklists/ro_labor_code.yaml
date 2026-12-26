@@ -1,0 +1,23 @@
+framework_id: "ro_labor_code"
+title: "Romanian Labor Code (Codul Muncii — Legea nr. 53/2003) Compliance Checklist"
+statutes:
+  - "Codul Muncii (Legea nr. 53/2003)"
+  - "Legea nr. 81/2018 (Telework / Telemuncă)"
+
+checks:
+  - id: "LAB-01"
+    article: "Art. 16-17 Codul Muncii"
+    requirement: "Written Individual Employment Agreement (CIM) in Romanian prior to commencement, registered in REVISAL, containing mandatory Art. 17(3) disclosures."
+    severity: "CRITICAL"
+  - id: "LAB-02"
+    article: "Art. 21-24 Codul Muncii"
+    requirement: "Non-compete clause (clauza de neconcurență) specifies prohibited activities, third parties, geographic area, duration (max 2 years), and mandatory monthly non-compete indemnity (min 50% of average gross salary over last 6 months)."
+    severity: "HIGH"
+  - id: "LAB-03"
+    article: "Art. 61-78 Codul Muncii"
+    requirement: "Dismissal strictly grounded in statutory causes (disciplinary with prior investigation, professional inadequacy with prior evaluation, redundancy with real & serious cause) and statutory notice periods (min 20 working days)."
+    severity: "CRITICAL"
+  - id: "LAB-04"
+    article: "Legea nr. 81/2018"
+    requirement: "Telework addendum includes explicit telework schedule, location agreement, equipment/cost allocation, and OSH verification."
+    severity: "MEDIUM"
