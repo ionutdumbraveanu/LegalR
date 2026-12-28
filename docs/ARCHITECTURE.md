@@ -186,4 +186,9 @@ The default local implementation in [src/legalr/storage/local_store.py](../src/l
 - **`LocalKnowledgeStore`:** Indexes `data/playbooks/`, `data/compliance_checklists/`, `data/templates/`, and `data/precedents/` locally.
 - **`SQLiteRegistryStore`:** Persists matters in `data/registry/matters.db` for local conflict screening and matter tracking.
 
+### Web UI Session Persistence
+The FastAPI web interface ([src/legalr/web/app.py](../src/legalr/web/app.py)) persists conversations across server restarts in a single local SQLite database (`storage.sessions_db_path`, defaulting to `data/sessions/web_sessions.db`):
+- **ADK Session State & Events:** Stored via ADK's `SqliteSessionService` so multi-turn memory, grounded sources, verified law registries, and matter context survive restarts.
+- **UI Conversation Metadata:** Stored via `SQLiteWebSessionStore` ([src/legalr/web/session_store.py](../src/legalr/web/session_store.py)) in the `web_sessions_meta` table (titles, timestamps, rendered message history, tool traces, and pending HITL confirmations).
+
 Future Phase 4 GCP adapters (Vertex AI RAG, GCS, Cloud SQL/Firestore, BigQuery audit sink) can swap in behind these protocols without modifying any agent or tool code.
