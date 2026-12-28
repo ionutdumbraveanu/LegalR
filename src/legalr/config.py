@@ -78,6 +78,7 @@ class JudgeSettings(BaseModel):
 class StorageSettings(BaseModel):
     backend: str = "local"
     registry_db_path: str = "data/registry/matters.db"
+    sessions_db_path: str = "data/sessions/web_sessions.db"
     exports_dir: str = "data/exports"
     audit_log_path: str = "logs/audit.jsonl"
 
@@ -196,6 +197,8 @@ def get_settings() -> AppSettings:
         settings.judge = JudgeSettings.model_validate(
             {**settings.judge.model_dump(), "max_iterations": int(env_judge_iters)}
         )
+    if env_sessions_db := os.getenv("LEGALR_SESSIONS_DB_PATH"):
+        settings.storage.sessions_db_path = env_sessions_db.strip()
     return settings
 
 

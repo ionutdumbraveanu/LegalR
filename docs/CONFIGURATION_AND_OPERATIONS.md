@@ -22,7 +22,7 @@ Global defaults live in [config/settings.yaml](../config/settings.yaml) and are 
 | `legal_lookup` | `enabled`, `allow_live_fetch`, `google_search_enabled` | `true` | Controls live official-portal fetching and `GoogleSearchAgentTool` attachment. |
 | `legal_lookup` | `timeout_seconds`, `max_results_per_source`, `prefer_official_portals` | `10.0`, `5`, `true` | HTTP fetch timeout (`0 < t <= 60`), result cap, and portal preference. |
 | `judge` | `enabled`, `max_iterations`, `model`, `flag_unresolved_after_max` | `true`, `3`, `gemini-3.5-flash-lite`, `true` | Controls the iterative `JudgeVerificationGate` (`1 <= max_iterations <= 5`). |
-| `storage` | `backend`, `registry_db_path`, `exports_dir`, `audit_log_path` | `local`, `data/registry/matters.db`, `data/exports`, `logs/audit.jsonl` | Local storage paths (abstracted behind `storage/base.py` protocols). |
+| `storage` | `backend`, `registry_db_path`, `sessions_db_path`, `exports_dir`, `audit_log_path` | `local`, `data/registry/matters.db`, `data/sessions/web_sessions.db`, `data/exports`, `logs/audit.jsonl` | Local storage paths (knowledge/registry abstracted behind `storage/base.py`; web chat sessions persisted in SQLite). |
 
 ### 1.2 Environment Variable Overrides (`.env`)
 
@@ -41,6 +41,7 @@ Environment variables override `config/settings.yaml` when loaded via `get_setti
 | `LEGALR_REQUIRE_MOD_DATES` | `guardrails.require_modification_dates` | `true` |
 | `LEGALR_LIVE_LOOKUP` | `legal_lookup.allow_live_fetch` | `true` |
 | `LEGALR_JUDGE_MAX_ITERATIONS` | `judge.max_iterations` (`1`–`5`) | `3` |
+| `LEGALR_SESSIONS_DB_PATH` | `storage.sessions_db_path` (Web UI SQLite DB for ADK sessions & chat history) | `data/sessions/web_sessions.db` |
 
 ---
 
@@ -60,6 +61,8 @@ Defines the EU + Romania civil-law baseline:
 | `data/templates/` | `nda_bilingual_ro_en.md`, `engagement_letter_en.md`, `hotarare_aga_ro.md` — approved templates with `[UPPER_SNAKE_CASE]` placeholders. |
 | `data/samples/` | `sample_vendor_nda.txt`, `sample_saas_msa.md` — anonymized contracts with validated CUIs and intentional legal red flags for testing. |
 | `data/registry/` | `matters.db` — local SQLite matter registry for conflict screening. |
+| `data/sessions/` | `web_sessions.db` — local SQLite database persisting Web UI conversations, ADK session state/events, and pending HITL state across server restarts (gitignored). |
+| `data/uploads/` | Per-session uploaded documents for the Web UI (cleaned up when a session is deleted; gitignored). |
 | `data/exports/` | Destination for HITL-approved drafts and reports. |
 
 ### 2.3 Config & Data Integrity Audit

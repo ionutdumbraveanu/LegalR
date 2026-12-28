@@ -33,5 +33,6 @@ judge:
 storage:
   backend: "local"
   registry_db_path: "data/registry/matters.db"
+  sessions_db_path: "data/sessions/web_sessions.db"
   exports_dir: "data/exports"
   audit_log_path: "logs/audit.jsonl"

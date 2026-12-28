@@ -32,6 +32,8 @@ service-account*.json
 .adk/
 logs/
 data/exports/
+data/uploads/
+data/sessions/
 *.jsonl
 
 # Local databases & SQLite sidecars
@@ -50,3 +52,6 @@ Thumbs.db
 *.swp
 *.swo
 *~
+
+# Local AI agent instructions
+AGENTS.md

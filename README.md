@@ -1,124 +1,130 @@
-# LegalR — Multi-Agent Legal Aid Platform (EU & Romania)
+# LegalR — Production-Grade Multi-Agent Legal AI Platform (EU & Romania)
 
-**LegalR** is a modular multi-agent legal aid platform built on the **Google Agent Development Kit (ADK)** in Python. Designed for in-house legal teams, law firms, and solo practitioners operating in the **European Union and Romania**, LegalR supports bilingual **Romanian (`ro`)** and **English (`en`)** workflows grounded in civil-law terminology, deterministic Python tooling, live official-portal verification, and a mandatory 3-iteration LLM-as-a-Judge quality gate.
+![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![Google ADK](https://img.shields.io/badge/Framework-Google%20ADK-4285F4?logo=google&logoColor=white)
+![FastAPI + SSE](https://img.shields.io/badge/Backend-FastAPI%20%2B%20SSE-009688?logo=fastapi&logoColor=white)
+![Pydantic v2](https://img.shields.io/badge/Validation-Pydantic%20v2-E92063?logo=pydantic&logoColor=white)
+![SQLite WAL](https://img.shields.io/badge/Persistence-SQLite%20WAL-003B57?logo=sqlite&logoColor=white)
+![Tests](https://img.shields.io/badge/Tests-58%20Offline%20Unit%20%26%20Integration-2ea44f)
 
-> **Lawyer Supervision Notice:** LegalR produces AI-assisted legal drafts, analyses, and triage briefs for qualified lawyer review. It does not provide autonomous legal advice, and every mutating or export action requires explicit Human-in-the-Loop (HITL) approval.
+**LegalR** is an end-to-end, bilingual (**Romanian / English**) multi-agent legal workspace engineered on the **Google Agent Development Kit (ADK)**. Built for high-stakes **EU and Romanian civil-law** workflows—contract redlining, legal research, regulatory compliance (GDPR, EU AI Act, Labor Code), intake triage, drafting, and batch due diligence—it solves the hardest failure modes of enterprise AI: **hallucinated citations, stale statutes, non-deterministic math, PII leakage, and unsupervised mutations**.
 
----
+<p align="center">
+  <img src="docs/assets/ui-welcome.png" alt="LegalR Gemini-style Legal AI Workspace Welcome Screen" width="100%" />
+</p>
 
-## Core Capabilities
-
-LegalR's root agent (`legal_coordinator`) routes requests across **six specialized capabilities**:
-
-| Capability | Agent / Pipeline | What It Does |
-| :--- | :--- | :--- |
-| **Intake & Triage** | `intake_triage_agent` | Classifies matters, detects language/persona, parses files, validates RO CUI/CNP/IBAN, screens conflicts, calculates urgent deadlines, and registers matters (HITL-gated). |
-| **Contract Review & Redlining** | `contract_review_pipeline` | Parses PDF/DOCX/TXT/MD contracts, scores clauses (RED/AMBER/GREEN) against EU/RO playbooks (`NDA`, `MSA`, `DPA`), generates deterministic unified diffs, and refines redlines in a maker-checker loop. |
-| **Legal Research & Memos** | `legal_research_pipeline` | Fans out parallel EU law (`EUR-Lex`, `CURIA`, `EDPB`), Romanian law (`legislatie.just.ro`, `dataprotection.ro`, `scj.ro`, `ccr.ro`), and internal precedent searches, then synthesizes a grounded bilingual memorandum. |
-| **Batch Due Diligence** | `due_diligence_pipeline` | Ingests matter folders, runs parallel red-flag spotting, obligation/date extraction, and risk classification, and compiles a consolidated Due Diligence Risk Matrix & Key-Dates Calendar. |
-| **Regulatory Compliance** | `compliance_agent` | Performs structured gap analyses against **GDPR + Legea 190/2018**, the **EU AI Act (Reg. 2024/1689)**, and the **Romanian Labor Code (*Codul Muncii*)**. |
-| **Bilingual Legal Drafting** | `drafting_agent` | Renders approved RO/EN templates (NDAs, engagement letters, *Hotărâri AGA*) deterministically, validates party IDs, drafts playbook-aligned fallback clauses, and flags unfilled placeholders. |
+> **Engineering Philosophy:** LLMs should reason and synthesize—never guess dates, approximate statutory checksums, parse raw binaries, or write final legal deliverables without deterministic verification and human counsel sign-off.
 
 ---
 
-## Architecture Overview
+## Why This Project Matters (The Engineering Challenge)
+
+Generic RAG chatbots break down immediately in regulated legal environments:
+- **Hallucinated or outdated law:** Models routinely invent article numbers or cite repealed statutory text.
+- **Unreliable calculations:** Procedural deadlines (*Art. 181 Codul de Procedură Civilă* free-day rules + Romanian public holidays) and GDPR 72-hour breach clocks cannot be left to LLM arithmetic.
+- **Data privacy & liability:** Raw national IDs (Romanian CNP) and IBANs cannot be sent unmasked to external LLM APIs, and autonomous file exports or matter registrations require explicit lawyer approval.
+
+**LegalR** addresses these constraints with a **tool-first multi-agent architecture**, **SSRF-safe live official-portal grounding**, a **3-iteration LLM-as-a-Judge verification gate**, and **cross-cutting ADK guardrail callbacks**, wrapped in a custom **FastAPI + SSE** real-time web application.
+
+---
+
+## Application Showcase
+
+### 1. Multi-Agent Contract Review, Playbook Scoring & Unified Diff Redlines
+Users upload contracts (`.pdf`, `.docx`, `.txt`, `.md`) or attach sample agreements. The `contract_review_pipeline` parses the document, splits clauses deterministically, scores every clause (`RED` / `AMBER` / `GREEN`) against YAML EU/RO playbooks, generates color-coded `unified diff` fallback redlines, verifies cited statutes against official portals, and exposes the full **agent & tool execution trace** alongside live **grounded-source and token-cost telemetry** in the sidebar.
+
+<p align="center">
+  <img src="docs/assets/ui-contract-review.png" alt="LegalR Contract Review Pipeline with Playbook Risk Matrix, Unified Diff Redlines, Tool Trace, and Session Telemetry" width="100%" />
+</p>
+
+### 2. Human-in-the-Loop (HITL) Lawyer Approval Gate
+Every mutating or export tool (`export_report`, `save_draft_document`, `register_matter`) is intercepted by `before_tool_hitl_gate`. The ADK runner pauses mid-turn via `request_confirmation()`, persists the pending confirmation in SQLite, and presents a native HTML `<dialog>` approval modal displaying the exact tool name and JSON payload so counsel can inspect and **Approve & Execute** or **Decline** before any side effect occurs.
+
+<p align="center">
+  <img src="docs/assets/ui-hitl-gate.png" alt="LegalR Human-in-the-Loop Lawyer Approval Modal intercepting export_report" width="100%" />
+</p>
+
+---
+
+## System Architecture
 
 ```mermaid
 flowchart TD
-    User["User (RO / EN)"] --> Coord["legal_coordinator (root_agent)"]
+    UI["Custom Web UI (Vanilla JS / CSS + SSE)\nor ADK Web / CLI"] --> API["FastAPI Server\n(SSE Streaming · Per-Session Locks · SQLite WAL)"]
+    API --> Coord["legal_coordinator (root_agent)"]
 
-    Coord -->|Direct utility tools| Util["Deterministic Tools\n(Deadlines, CUI/CNP/IBAN, Live Lookup)"]
+    Coord -->|Direct utility calls| Util["33 Deterministic Python Tools\n(Parsing · Diffs · RO Deadlines · CUI/CNP/IBAN · Live Lookup)"]
     Coord -->|Direct legal answers| CoordJudge["after_model_coordinator_judge_gate"]
 
     Coord --> Intake["intake_triage_agent\n(Worker + 3-Iter Judge Gate)"]
-    Coord --> Contract["contract_review_pipeline\n(Extract -> Playbook -> Loop -> Judge Gate)"]
-    Coord --> Research["legal_research_pipeline\n(Parallel EU/RO/Internal -> Memo -> Judge Gate)"]
-    Coord --> DD["due_diligence_pipeline\n(Batch Load -> Parallel Analysis -> Matrix -> Judge Gate)"]
-    Coord --> Comp["compliance_agent\n(Worker + 3-Iter Judge Gate)"]
-    Coord --> Draft["drafting_agent\n(Worker + 3-Iter Judge Gate)"]
+    Coord --> Contract["contract_review_pipeline\n(Sequential -> Loop Maker-Checker -> Judge Gate)"]
+    Coord --> Research["legal_research_pipeline\n(Parallel EU/RO/Internal Fan-Out -> Memo -> Judge Gate)"]
+    Coord --> DD["due_diligence_pipeline\n(Batch Ingest -> Parallel Analysis -> Risk Matrix -> Judge Gate)"]
+    Coord --> Comp["compliance_agent\n(GDPR · EU AI Act · RO Labor Code + Judge Gate)"]
+    Coord --> Draft["drafting_agent\n(Template Render + Validation + Judge Gate)"]
 
-    subgraph Guardrails ["Cross-Cutting ADK Guardrails"]
+    subgraph Guardrails ["Cross-Cutting ADK Guardrail Callbacks"]
         direction LR
-        PII["before_model_guard\n(PII Masking + Framing)"]
-        HITL["before_tool_hitl_gate\n(Lawyer Approval)"]
-        Audit["after_tool_audit_log &\nafter_model_token_usage_log"]
-        Cite["after_agent_citation_check\n(R4 Citations & Mod Dates)"]
+        PII["before_model_guard\n(CNP/IBAN Redaction)"]
+        HITL["before_tool_hitl_gate\n(Lawyer Approval Pause)"]
+        Cite["after_agent_citation_check\n(Citations & Mod Dates)"]
+        Audit["after_tool & after_model\n(JSONL Audit & Token Cost)"]
     end
 ```
 
-### Key Safety & Reliability Guarantees
-1. **Tool-First Execution:** Document parsing, clause splitting, Romanian holiday/procedural deadline math, CUI/CNP/IBAN checksum validation, redline diffs, template rendering, and citation auditing are executed deterministically in Python (`src/legalr/tools/`).
-2. **Live Official-Portal Verification (R2):** Legal-answering agents verify current law via SSRF-safe official-portal fetching (`lookup_current_law`, `fetch_official_legal_source`) and Google Search grounding (`google_search_agent` / `google_search`).
-3. **3-Iteration LLM-as-a-Judge Gate (R3):** Every specialist and pipeline ends in a `JudgeVerificationGate` (up to 3 revision loops) backed by deterministic citation and modification-date overrides. Unresolved issues after 3 iterations are handed off to the human lawyer with explicit findings.
-4. **Anti-Hallucination Citations & Modification Dates (R4):** Every cited statute must be grounded in session tool/search outputs and state either a confirmed `YYYY-MM-DD` latest modification date or an explicit `[MODIFICATION DATE: UNVERIFIED — <reason>]` flag.
-5. **PII Redaction & HITL Approval:** Raw Romanian CNPs and IBANs are masked before leaving for the LLM (`before_model_guard`), and sensitive actions (`save_draft_document`, `export_report`, `register_matter`) pause for explicit lawyer confirmation (`before_tool_hitl_gate`).
+---
+
+## Key AI Engineering Techniques Implemented
+
+| Technique | How It Is Built in LegalR | Why It Matters |
+| :--- | :--- | :--- |
+| **Tool-First Deterministic Execution** | **33 typed Python ADK tools** (`src/legalr/tools/`) handle PDF/DOCX extraction (`pypdf`, `python-docx`), clause segmentation, `difflib` redlining, Romanian holiday & Art. 181 CPC deadline math, GDPR 72h breach clocks, and CUI/CNP/IBAN checksum validation. | Eliminates arithmetic, parsing, and formatting hallucinations by delegating all deterministic work to testable Python code. |
+| **Composite Multi-Agent Topologies** | Combines **Coordinator Routing** (`legal_coordinator`), **Parallel Fan-Out/Gather** (`ParallelAgent` querying EU law, Romanian law, and internal precedents simultaneously), **Sequential Pipelines** (`SequentialAgent`), and **Maker-Checker Loops** (`LoopAgent`). | Matches the orchestration primitive to the workflow—cutting latency on multi-source research while enforcing iterative refinement on contract redlines. |
+| **3-Iteration LLM-as-a-Judge Gate** | `JudgeVerificationGate` (`src/legalr/agents/judge.py`) wraps every specialist and workflow in a structured `JudgeVerdict` loop (max 3 iterations) paired with deterministic safety overrides. | Catches unsupported claims, missing fallback clauses, or unverified citations automatically; hands off to human counsel with explicit findings if unresolved after 3 passes. |
+| **SSRF-Safe Live Legal Grounding & Anti-Hallucination Citations** | `lookup_current_law` and `fetch_official_legal_source` use `httpx` + `lxml` restricted to an official domain allowlist (`legislatie.just.ro`, `eur-lex.europa.eu`, `curia.europa.eu`, `dataprotection.ro`, `edpb.europa.eu`, `scj.ro`, `ccr.ro`, `portal.just.ro`), complemented by `GoogleSearchAgentTool`. | Every statutory reference must be grounded in session tool/search outputs and include a verified `YYYY-MM-DD` latest modification date (or an explicit `[MODIFICATION DATE: UNVERIFIED]` flag). |
+| **Defense-in-Depth Guardrail Callbacks** | ADK lifecycle hooks (`src/legalr/callbacks/`): `before_model_guard` masks raw CNPs/IBANs prior to LLM transmission; `before_tool_hitl_gate` pauses mutating tools; `after_agent_citation_check` audits citations; `after_tool`/`after_model` write structured JSONL audit & token-cost logs. | Enforces security, privacy, FinOps visibility, and legal accountability uniformly across every agent without duplicating prompt logic. |
+| **Real-Time SSE Streaming & Crash-Resilient Sessions** | FastAPI streams live agent transitions, tool calls, HITL prompts, and markdown responses over SSE, backed by per-session `asyncio.Lock` guards and **SQLite WAL** (`SqliteSessionService` + `SQLiteWebSessionStore`). | Delivers responsive, ChatGPT/Gemini-class UX while preserving full conversation history, uploaded files, and pending HITL approvals across server restarts. |
+| **Pluggable Storage & Offline-First Testing** | Protocol-based storage layer (`src/legalr/storage/base.py`) separates local SQLite/filesystem adapters from future GCP Vertex AI RAG / GCS / BigQuery backends. Verified by **58 offline unit & integration tests** (including scripted `BaseLlm` 3-iteration judge & HITL tests) and ADK `.evalset.json` suites. | Enables zero-cost CI testing without live API keys and clean cloud migration without touching agent or tool code. |
 
 ---
 
-## Quick Start
+## Tech Stack
 
-### 1. Prerequisites
-- Python **3.11+**
-- [`uv`](https://docs.astral.sh/uv/) (recommended) or `python3 -m venv`
-- Either a **Gemini Developer API key** (`GOOGLE_API_KEY`) or **Google Cloud Vertex AI** credentials (ADC)
+| Layer | Technologies |
+| :--- | :--- |
+| **Agent Orchestration** | Google Agent Development Kit (`google-adk`), `LlmAgent`, `SequentialAgent`, `ParallelAgent`, `LoopAgent`, custom `BaseAgent` (`JudgeVerificationGate`) |
+| **Models & Grounding** | Gemini Developer API / Google Cloud Vertex AI, `GoogleSearchAgentTool`, structured Pydantic verdicts |
+| **Backend & Streaming** | Python 3.11+, FastAPI, Uvicorn, Server-Sent Events (SSE), `asyncio` |
+| **Frontend Workspace** | Zero-framework modern HTML5 / CSS3 / ES Modules — native `<dialog>` (`closedby`), Popover API, 3-state `color-scheme` theming, safe custom Markdown & unified-diff renderer |
+| **Document & Web Tooling** | `httpx`, `lxml`, `pypdf`, `python-docx`, `difflib`, `PyYAML` |
+| **Validation & Config** | Pydantic v2 schemas (`validate_all_configs_and_data()`), YAML jurisdiction profiles (`ro_eu.yaml`), playbooks, bilingual templates, compliance checklists |
+| **Persistence & Observability** | SQLite (WAL mode) for ADK sessions, web metadata & matter registry; structured JSONL audit & token-cost logs |
+| **Testing & Tooling** | `pytest`, `pytest-asyncio`, `ruff`, `uv`, ADK Eval (`adk eval`) |
 
-### 2. Install Dependencies
+---
+
+## Try It Locally (3 Steps)
+
 ```bash
-# Recommended: using uv
-uv sync
-
-# Alternative: using standard venv
-python3 -m venv .venv
-.venv/bin/pip install -e ".[dev]"
+uv sync                                # 1. Install dependencies (Python 3.11+)
+cp .env.example .env                   # 2. Add GOOGLE_API_KEY or Vertex AI credentials
+.venv/bin/python -m legalr.web         # 3. Launch Web UI at http://127.0.0.1:8080
 ```
 
-### 3. Configure Environment
-Copy `.env.example` to `.env` and configure your credentials:
+Run the offline unit & integration test suite (no API key required):
 ```bash
-cp .env.example .env
-```
-
-For **Gemini Developer API**:
-```dotenv
-GOOGLE_GENAI_USE_VERTEXAI=FALSE
-GOOGLE_API_KEY=your-gemini-api-key-here
-```
-
-For **Vertex AI**:
-```dotenv
-GOOGLE_GENAI_USE_VERTEXAI=TRUE
-GOOGLE_CLOUD_PROJECT=your-gcp-project
-GOOGLE_CLOUD_LOCATION=europe-west1
-```
-
-### 4. Run LegalR
-```bash
-# Interactive ADK Web UI (browser)
-.venv/bin/adk web src
-
-# Interactive CLI session
-.venv/bin/adk run src/legalr
-```
-
-### 5. Run Tests & Linting
-```bash
-# Unit and integration tests (works offline without API keys)
 .venv/bin/pytest -v
-
-# Lint check
-.venv/bin/ruff check src tests
-
-# ADK evaluation suite (requires GOOGLE_API_KEY or Vertex AI auth)
-.venv/bin/adk eval src/legalr tests/evals/
 ```
 
 ---
 
-## Documentation Index
+## Deep-Dive Documentation
 
-- **[Architecture & Agent Topology](docs/ARCHITECTURE.md)** — Detailed breakdown of `legal_coordinator`, all 6 specialists/pipelines, session state keys, the 3-iteration `JudgeVerificationGate`, and pluggable storage interfaces.
-- **[Tools & Guardrails Reference](docs/TOOLS_AND_GUARDRAILS.md)** — Complete catalog of all 33 deterministic tools, live legal lookup mechanics, PII masking, HITL confirmation, R4 citation/modification-date checks, and JSONL audit/cost tracking.
-- **[Configuration, Data & Operations](docs/CONFIGURATION_AND_OPERATIONS.md)** — Environment variables, `settings.yaml`, `ro_eu.yaml` jurisdiction profile, playbooks/checklists/templates, testing, offline degradation, and extension guides.
-- **[Demo & Testing Prompts](docs/DEMO_PROMPTS.md)** — Ready-to-run bilingual (RO/EN) prompts for manually testing every agent, workflow, and guardrail.
-- **[Repository Guide for AI Agents](AGENTS.md)** — Quick-reference operating manual and non-negotiable invariants for coding agents working in this repo.
-- **[Architecture Plan & Roadmap](plan.md)** — Legal workflow research, design rationale, and phased roadmap (Phases 1–4).
+All operational setup instructions, capability matrices, architecture specs, and test prompts are organized in `docs/`:
+
+- **[Getting Started & Local Setup](docs/GETTING_STARTED.md)** — Full installation, Vertex AI vs. Gemini API setup, CLI commands (`legalr.web`, `adk web`, `adk run`, `adk eval`), and the 6-capability reference table.
+- **[Architecture & Agent Topology](docs/ARCHITECTURE.md)** — Detailed breakdown of `legal_coordinator`, all 6 specialists/pipelines, session state keys, `JudgeVerificationGate`, and pluggable storage protocols.
+- **[Tools & Guardrails Reference](docs/TOOLS_AND_GUARDRAILS.md)** — Complete catalog of all 33 deterministic tools, live legal lookup mechanics, PII masking, HITL confirmation, citation checks, and JSONL audit logging.
+- **[Configuration, Data & Operations](docs/CONFIGURATION_AND_OPERATIONS.md)** — Environment variables, `settings.yaml`, `ro_eu.yaml`, playbooks/checklists/templates, offline degradation, and extension guides.
+- **[Demo & Testing Prompts](docs/DEMO_PROMPTS.md)** — Copy-pasteable bilingual (RO/EN) prompts for testing every agent, workflow, and guardrail.
+- **[Architecture Plan & Roadmap](plan.md)** — Legal domain research, design rationale, and Phases 1–4 roadmap.
